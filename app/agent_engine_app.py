@@ -7,7 +7,7 @@ como el agente principal.
 """
 
 import os
-from agent import app as adk_app
+from app.agent import app as adk_app
 
 # Configurar API key desde variable de entorno
 # Terraform la inyectará como variable de entorno en el deployment

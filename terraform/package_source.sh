@@ -13,6 +13,7 @@ cd ..
 
 echo "📦 Creando tarball con código del agente..."
 tar -czf terraform/dist/agent_source.tar.gz \
+  app/__init__.py \
   app/agent.py \
   app/agent_engine_app.py \
   app/requirements.txt

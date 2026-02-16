@@ -227,7 +227,44 @@ root_agent = Agent(
 
 ## 🚢 Deployment
 
-### Docker
+### Opcion 1: Google Cloud - Vertex AI Agent Engine (Recomendado)
+
+Vertex AI Agent Engine es la plataforma de Google para hospedar agentes de IA en produccion.
+
+**Metodo rapido (Python SDK):**
+
+```bash
+# 1. Autenticar
+gcloud auth login
+gcloud auth application-default login
+
+# 2. Configurar variables
+export GOOGLE_CLOUD_PROJECT="tu-proyecto-id"
+export GOOGLE_CLOUD_REGION="us-central1"
+export GOOGLE_API_KEY="tu-api-key-de-gemini"
+
+# 3. Instalar dependencias
+pip install google-cloud-aiplatform google-adk google-genai requests
+
+# 4. Deployar
+python deploy_to_agent_engine.py
+```
+
+**Metodo con Terraform (infraestructura completa):**
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+# Editar terraform.tfvars con tu project_id y google_api_key
+./package_source.sh
+terraform init
+terraform plan
+terraform apply
+```
+
+Para guia detallada ver [README_DEPLOYMENT.md](README_DEPLOYMENT.md).
+
+### Opcion 2: Docker
 
 ```dockerfile
 # Dockerfile
@@ -246,7 +283,7 @@ docker build -t agente-clima .
 docker run -p 8000:8000 -e GOOGLE_API_KEY="tu-key" agente-clima
 ```
 
-### Google Cloud Run
+### Opcion 3: Google Cloud Run
 
 ```bash
 gcloud run deploy agente-clima \
