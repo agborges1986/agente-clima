@@ -1,0 +1,27 @@
+# ================================================
+# Terraform Variables Example
+# ================================================
+# Copia este archivo a terraform.tfvars y completa los valores
+# cp terraform.tfvars.example terraform.tfvars
+#
+# IMPORTANTE: NO COMMITEAR terraform.tfvars a git
+# (ya está en .gitignore)
+
+# ==================== REQUERIDO ====================
+
+# ID del proyecto de Google Cloud
+project_id = "my-gcp-project-id"
+
+# API Key de Google Gemini (obtenida de https://aistudio.google.com/app/apikey)
+google_api_key = "AIzaSy..."
+
+# ==================== OPCIONAL ====================
+
+# Región de GCP (default: us-central1)
+# region = "us-central1"
+
+# Recursos del agente (defaults mostrados)
+# min_instances = 1
+# max_instances = 10
+# cpu = "2"
+# memory = "4Gi"

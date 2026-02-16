@@ -1,0 +1,54 @@
+[project]
+name = "agente-clima"
+version = "1.0.0"
+description = "Agente de IA para consultar el clima de cualquier localidad usando Google Gemini y Open-Meteo API"
+authors = [
+    { name = "Tu Nombre", email = "tu@email.com" },
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "google-genai>=0.2.0",
+    "google-adk>=0.1.0",
+    # "anthropic>=0.40.0",  # Descomentar para usar Claude en lugar de Gemini
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.22.0",
+    "pydantic>=2.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.24.0",  # Para tests de FastAPI
+    "ruff>=0.1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "B",   # flake8-bugbear
+]
+ignore = ["E501"]  # Líneas largas (ya configurado en line-length)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["app"]
+asyncio_mode = "auto"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
